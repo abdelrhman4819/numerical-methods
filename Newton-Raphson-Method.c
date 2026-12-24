@@ -83,7 +83,7 @@ void newton_raphson_input()
             scanf("%lf", &err);
 
             perr[0] = p;
-
+            int count = 0;
             do
             {
                 x = p;
@@ -112,7 +112,10 @@ void newton_raphson_input()
 
                 perr[0] = perr[1];
 
-            } while (current_error > err);
+            } while (current_error > err && ++count < 1000);
+
+            if (fabs(fp) > 0.01)
+                printf("Warning: this may not be a root.\n");
 
             x = p;
             fp = te_eval(parsed_function);

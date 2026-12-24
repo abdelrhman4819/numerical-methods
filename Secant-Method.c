@@ -88,7 +88,7 @@ void secant_input()
 
             p = x1;
             perr[0] = p;
-
+            int count = 0;
             do
             {
                 if (fabs(f1 - f0) < 1e-12)
@@ -115,7 +115,10 @@ void secant_input()
 
                 perr[0] = perr[1];
 
-            } while (current_error > err);
+            } while (current_error > err && ++count < 1000);
+
+            if (fabs(fp) > 0.01)
+                printf("Warning: this may not be a root.\n");
 
             printf("The P = %lf and the f(P) = %lf\n", p, fp);
             break;
