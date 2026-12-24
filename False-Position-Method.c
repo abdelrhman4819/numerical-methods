@@ -90,12 +90,7 @@ void false_position_input()
             printf("Enter the error for the stopping condition:\n");
             scanf("%lf", &err);
 
-            p = b - (fb * (a - b)) / (fa - fb);
-
-            x = p;
-            fp = te_eval(parsed_function);
-
-            perr[0] = p;
+            perr[0] = a;
 
             do
             {
@@ -121,7 +116,7 @@ void false_position_input()
 
                 perr[0] = perr[1];
 
-            } while (current_error > err);
+            } while (current_error > err && fp != 0);
 
             printf("The P = %lf and the f(P) = %lf\n", p, fp);
             break;

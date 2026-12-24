@@ -91,9 +91,7 @@ void bisection_input()
             printf("Enter the error for the stopping condition:\n");
             scanf("%lf", &err);
 
-            p = (a + b) / 2.0;
-
-            perr[0] = p;
+            perr[0] = a;
 
             do
             {
@@ -119,7 +117,7 @@ void bisection_input()
 
                 perr[0] = perr[1];
 
-            } while (current_error > err);
+            } while (current_error > err && fp != 0);
 
             printf("The P = %lf and the f(P) = %lf\n", p, fp);
             break;
