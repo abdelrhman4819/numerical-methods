@@ -193,9 +193,7 @@ For the stopping condition, select either:
     the current implementation.
 -   The GUI displays the final output line containing `The P =` when the
     calculation succeeds.
--   The current Bisection and False Position error-mode loops need their
-    initialization logic corrected before relying on error-tolerance
-    mode.
+
 -   The current error-mode loops should also have a maximum-iteration
     safety limit to prevent an endless calculation.
 -   The current GUI launches the C executable as a separate process. It
