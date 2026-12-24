@@ -44,6 +44,13 @@ void secant_input()
     x = x1;
     f1 = te_eval(parsed_function);
 
+    printf("\nDEBUG RESULTS:\n");
+    printf("x0 = %lf\n", x0);
+    printf("x1 = %lf\n", x1);
+    printf("f0 = %lf\n", f0);
+    printf("f1 = %lf\n", f1);
+    printf("Denominator = %lf\n", f0 - f1);
+
     if (f0 == 0)
 {
     printf("The P = %lf and the f(P) = %lf\n", x0, f0);
