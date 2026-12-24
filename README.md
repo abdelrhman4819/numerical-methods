@@ -194,8 +194,6 @@ For the stopping condition, select either:
 -   The GUI displays the final output line containing `The P =` when the
     calculation succeeds.
 
--   The current error-mode loops should also have a maximum-iteration
-    safety limit to prevent an endless calculation.
 -   The current GUI launches the C executable as a separate process. It
     does not yet call C functions directly through a DLL.
 
