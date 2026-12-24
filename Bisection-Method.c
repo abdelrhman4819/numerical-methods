@@ -70,7 +70,7 @@ void bisection_input()
 
                 x = p;
                 fp = te_eval(parsed_function);
-
+                if (fp == 0) break;
                 if (fa * fp < 0)
                 {
                     b = p;
