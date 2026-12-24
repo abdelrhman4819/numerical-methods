@@ -8,6 +8,7 @@
 int main()
 {
     int choice;
+    int ch;
 
     printf("================================\n");
     printf("     NUMERICAL METHODS SOLVER\n");
@@ -19,9 +20,14 @@ int main()
     printf("4 - Secant Method\n");
 
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
 
-    getchar();
+    if (scanf("%d", &choice) != 1)
+    {
+        printf("Invalid input!\n");
+        return 1;
+    }
+
+    while ((ch = getchar()) != '\n' && ch != EOF);
 
     switch (choice)
     {
@@ -48,5 +54,3 @@ int main()
 
     return 0;
 }
-
-

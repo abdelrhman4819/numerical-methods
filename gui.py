@@ -5,8 +5,10 @@ import subprocess
 import os
 from pathlib import Path
 
+
 # Project folder
 BASE_DIR = Path(__file__).resolve().parent
+
 
 # C files
 SOURCES = [
@@ -18,6 +20,7 @@ SOURCES = [
     "tinyexpr.c"
 ]
 
+
 # Numerical methods
 METHODS = {
     "Bisection Method": "1",
@@ -25,6 +28,7 @@ METHODS = {
     "Newton-Raphson Method": "3",
     "Secant Method": "4"
 }
+
 
 # Appearance
 ctk.set_appearance_mode("dark")
@@ -492,6 +496,7 @@ class NumericalMethodsApp(ctk.CTk):
 
         try:
 
+            # Compile C files
             compiled = subprocess.run(
                 compile_command,
                 cwd=BASE_DIR,
@@ -512,7 +517,7 @@ class NumericalMethodsApp(ctk.CTk):
 
                 return
 
-            # Prepare inputs
+            # Prepare inputs in the same order as main.c
             values = [
                 METHODS[method_name],
                 function,
@@ -541,7 +546,7 @@ class NumericalMethodsApp(ctk.CTk):
 
             output_text = result.stdout
 
-            # Extract final result only
+            # Extract final result
             result_lines = [
                 line.strip()
                 for line in output_text.splitlines()
@@ -559,9 +564,11 @@ class NumericalMethodsApp(ctk.CTk):
                 )
 
                 if result.stderr:
+
                     self.output.insert(
                         "end",
-                        "\n\n" + result.stderr
+                        "\n\nError Details:\n"
+                        + result.stderr
                     )
 
                 return
@@ -592,15 +599,19 @@ class NumericalMethodsApp(ctk.CTk):
 
                 self.output.insert(
                     "end",
-                    output_text
+                    "C Program Output:\n"
+                    + output_text
+                    + "\n\nReturn Code: "
+                    + str(result.returncode)
                 )
 
-            if result.stderr:
+                if result.stderr:
 
-                self.output.insert(
-                    "end",
-                    "\n\nErrors:\n" + result.stderr
-                )
+                    self.output.insert(
+                        "end",
+                        "\n\nError Details:\n"
+                        + result.stderr
+                    )
 
         except FileNotFoundError:
 
@@ -618,7 +629,8 @@ class NumericalMethodsApp(ctk.CTk):
 
             self.output.insert(
                 "end",
-                "Calculation took too long."
+                "Calculation took too long.\n"
+                "Check the C method's stopping condition."
             )
 
         finally:

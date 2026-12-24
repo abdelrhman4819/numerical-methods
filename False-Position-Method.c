@@ -43,12 +43,26 @@ void false_position_input()
     x = b;
     fb = te_eval(parsed_function);
 
-    if (fa * fb >= 0)
-    {
-        printf("The f(a) and f(b) must have opposite signs!\n");
-        te_free(parsed_function);
-        return;
-    }
+    if (fa == 0)
+{
+    printf("The P = %lf and the f(P) = %lf\n", a, fa);
+    te_free(parsed_function);
+    return;
+}
+
+if (fb == 0)
+{
+    printf("The P = %lf and the f(P) = %lf\n", b, fb);
+    te_free(parsed_function);
+    return;
+}
+
+if (fa * fb > 0)
+{
+    printf("The f(a) and f(b) must have opposite signs!\n");
+    te_free(parsed_function);
+    return;
+}
 
     printf("Choose the stopping condition:\n");
     printf("1 - For max iteration enter i\n");

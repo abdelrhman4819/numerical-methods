@@ -44,6 +44,20 @@ void secant_input()
     x = x1;
     f1 = te_eval(parsed_function);
 
+    if (f0 == 0)
+{
+    printf("The P = %lf and the f(P) = %lf\n", x0, f0);
+    te_free(parsed_function);
+    return;
+}
+
+if (f1 == 0)
+{
+    printf("The P = %lf and the f(P) = %lf\n", x1, f1);
+    te_free(parsed_function);
+    return;
+}
+
     printf("Choose the stopping condition:\n");
     printf("1 - For max iteration enter i\n");
     printf("2 - For error condition enter e\n");
@@ -59,7 +73,7 @@ void secant_input()
 
             for (int i = 0; i < max; i++)
             {
-                if (fabs(f1 - f0) < 1e-12)
+                if (fabs(f1 - f0) < 1e-12)//مش فاهم ايه الرقم ده
                 {
                     printf("Division by zero!\n");
                     te_free(parsed_function);
@@ -88,7 +102,7 @@ void secant_input()
 
             p = x1;
             perr[0] = p;
-            int count = 0;
+            int count = 0; //تحت تحت
             do
             {
                 if (fabs(f1 - f0) < 1e-12)
@@ -115,10 +129,12 @@ void secant_input()
 
                 perr[0] = perr[1];
 
-            } while (current_error > err && ++count < 1000);
+            } while (current_error > err && ++count < 1000);//قول لشات ليه عمل ده
 
-            if (fabs(fp) > 0.01)
-                printf("Warning: this may not be a root.\n");
+            if (fabs(fp) > err)
+{
+            printf("Warning: The result may not be an accurate root.\n");
+}
 
             printf("The P = %lf and the f(P) = %lf\n", p, fp);
             break;

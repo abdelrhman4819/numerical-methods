@@ -59,7 +59,7 @@ void newton_raphson_input()
                 x = p - 0.000001;
                 double f2 = te_eval(parsed_function);
 
-                dfp = (f1 - f2) / 0.000002;
+                dfp = (f1 - f2) / 0.000002;// هنا ده طريقه تاني لحساب التفاضل  عشان يعوض بيها تحت
 
                 if (fabs(dfp) < 1e-12)
                 {
